@@ -35,8 +35,10 @@ exactly the rate the sky turns, so the stars stay still in long exposures.
   an LED shows when the tracker is tilted to the correct angle
 
 ## Hardware
-- Adafruit Feather RP2040
-- BIGTREETECH TMC2209 stepper driver
+- Adafruit Feather RP2040 (on a FeatherWing Tripler)
+- Adafruit TMC2209 stepper driver breakout (#6121)
+- Adafruit USB-C Power Delivery Switchable breakout (#5991), set to 12 V from a
+  USB-C PD power bank
 - StepperOnline 17HS19-1684S-PG100 (NEMA 17, 99.05:1 planetary gearbox)
 - 8 mm shaft on two KFL08 bearings, flexible coupling to the gearbox
 - Adafruit Prop-Maker FeatherWing (planned, for tilt sensing)
@@ -50,3 +52,6 @@ exactly the rate the sky turns, so the stars stay still in long exposures.
 ## Docs
 - [References](docs/references.md)
 - [Dev log](docs/devlog.md)
+
+## Acknowledgments
+Design planning and debugging assisted by Claude (Anthropic).

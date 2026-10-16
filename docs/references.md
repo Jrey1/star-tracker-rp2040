@@ -3,10 +3,13 @@
 ## Boards
 - Feather RP2040 pinouts: https://learn.adafruit.com/adafruit-feather-rp2040-pico/pinouts
 - Prop-Maker FeatherWing pinouts:
-- RP2040 datasheet:
-- pico-sdk docs:
+- FeatherWing Tripler:
 
-## Driver / motor
-- TMC2209 datasheet:
-- BIGTREETECH TMC2209 v1.3 manual:
-- StepperOnline 17HS19-1684S-PG100 page/drawing:
+## Driver
+- Adafruit TMC2209 breakout:
+
+## Power
+- Adafruit USB-C PD Switchable breakout:
+
+## Motor
+- StepperOnline 17HS19-1684S-PG100:
