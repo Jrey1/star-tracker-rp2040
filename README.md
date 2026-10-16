@@ -11,17 +11,28 @@ camera, exposures are limited to just a few seconds before stars visibly
 trail. A tracker rotates the camera in step with the sky, so exposures of 30
 to 120 seconds come out sharp, collecting 10 to 50x more light per frame.
 
+## What it does
+A compact, battery-powered tracker that mounts on a standard camera tripod and
+carries a DSLR. Once aimed at the celestial pole, it rotates the camera at
+exactly the rate the sky turns, so the stars stay still in long exposures.
+
+**Target specs**
+- Payload: DSLR + lens + ball head (~2 kg)
+- Round stars in 60 s+ exposures at 85 mm
+- Hours of continuous tracking on a USB-C power bank
+- Mounts on any tripod via a standard 1/4"-20 thread
+- Built-in polar alignment indicator (tilt sensing)
+
 ## Goals
-**Core (v1)**
-- Rotate the camera at the sidereal rate (one turn per 23 h 56 m)
+- Rotate the camera at the sidereal rate (one turn per 23 h 56 m), using a
+  fractional accumulator so the average rate is exact
+- Configure the TMC2209 driver over UART (microstepping, motor current)
 - Round stars in 60 s exposures at 85 mm
 - Measure tracking accuracy with a bench test and real sky images
 
-**Next (v2)**
-- PIO-based step generation with a fractional-rate accumulator
-- TMC2209 configuration over UART (microstepping, current)
-- Accelerometer-based polar alignment assist (Prop-Maker FeatherWing)
-- Camera intervalometer with dithering
+## Additional features
+- Accelerometer-based polar alignment indicator (Prop-Maker FeatherWing):
+  an LED shows when the tracker is tilted to the correct angle
 
 ## Hardware
 - Adafruit Feather RP2040
