@@ -3,9 +3,11 @@
 
 #define LED_PIN PICO_DEFAULT_LED_PIN // pin 13
 
-#define STEP_PIN 24
-#define DIR_PIN 25
-#define EN_PIN 18 // SCK
+#define DIR_PIN 26 // A0
+#define STEP_PIN 27 // A1
+#define MS1_PIN 28 // A2
+#define MS2_PIN 29 // A3
+#define EN_PIN 19 // MO
 
 // 86164.09s (sidereal day) / 318,554 steps per rev (200 × 16 × 99.548)
 #define STEP_INTERVAL_US 270484.46
@@ -13,6 +15,14 @@
 int main()
 {
     stdio_init_all();
+
+    // both high = 1/16 microstep
+    gpio_init(MS1_PIN);
+    gpio_init(MS2_PIN);
+    gpio_put(MS1_PIN, 1);
+    gpio_put(MS2_PIN, 1);
+    gpio_set_dir(MS1_PIN, GPIO_OUT);
+    gpio_set_dir(MS2_PIN, GPIO_OUT);
 
     // setup pins and direction (output)
     gpio_init(LED_PIN);

@@ -30,3 +30,15 @@
 - Next: mechanical build.
 
 <img src="images/2026-11-16-bench-wiring.jpg" width="400">
+
+- Moved from the breadboard to the FeatherWing Tripler:
+    - The TMC2209's single row of 10 pins lines up with one Feather header strip, so the driver plugs straight into an empty slot. Every slot mirrors the Feather's pins, so no wiring is needed.
+    - Placed so VDD lands on 3.3V and GND on GND; the rest of the pins fall on GPIOs.
+    - Remapped pins: DIR = A0 (GPIO 26), STEP = A1 (27), MS1 = A2 (28), MS2 = A3 (29), EN = MO (19).
+    - MS1/MS2 are now driven high from firmware instead of tied to 3.3V, so microstepping can be changed in software.
+    - DIAG, INDEX and UART land on GPIO 24, 25 and 18; left as inputs.
+    - Tested the new pin map on the breadboard first, then moved to the Tripler. Checked continuity across slots and measured 3.3 V at the driver's VDD before running.
+    - Bug: called `gpio_put` on MS1/MS2 before `gpio_init`/`gpio_set_dir`, so they never went high. Fixed the order to init → put → set_dir.
+
+    <img src="images/2026-11-16-tripler.jpg" width="400">
+    

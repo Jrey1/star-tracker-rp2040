@@ -43,10 +43,28 @@ exactly the rate the sky turns, so the stars stay still in long exposures.
 - 8 mm shaft on two KFL08 bearings, flexible coupling to the gearbox
 - Adafruit Prop-Maker FeatherWing (planned, for tilt sensing)
 
+## Wiring
+The TMC2209 plugs directly into a FeatherWing Tripler slot; no jumper wires.
+
+| TMC2209 | Feather pin | Use |
+|---|---|---|
+| VDD | 3.3V | Logic power |
+| GND | GND | Ground |
+| DIR | A0 (GPIO 26) | Direction |
+| STEP | A1 (GPIO 27) | Step pulses |
+| MS1 | A2 (GPIO 28) | Microstep select (high) |
+| MS2 | A3 (GPIO 29) | Microstep select (high) |
+| DIAG | GPIO 24 | Unused (input) |
+| INDEX | GPIO 25 | Unused (input) |
+| UART | SCK (GPIO 18) | Unused (input) |
+| EN | MO (GPIO 19) | Enable (low = on) |
+
+Motor: green 1B, black 1A, red 2A, blue 2B. Power: USB-C PD board at 12 V → driver ⊕/⊖.
+
 ## Status
 - [x] Toolchain set up, blink running on the Feather
 - [x] Driver + motor bench test
-- [ ] Sidereal-rate test
+- [x] Sidereal-rate test
 - [ ] Mechanical build
 - [ ] First tracked photos
 
