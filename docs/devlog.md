@@ -23,3 +23,5 @@
     - Bug: used `sleep_ms` instead of `sleep_us`, so it stepped 1000× too slow.
 - Verified 1/16 microstepping: the output shaft turned a quarter turn in about 75 s, which matches 200 × 16 × 99.548 = 318,554 steps per revolution.
 - Next: check motor temperature over a long run, measure the actual gear ratio, then write the sidereal-rate firmware.
+
+![Bench test wiring](images/2026-11-16-bench-wiring.jpg)
