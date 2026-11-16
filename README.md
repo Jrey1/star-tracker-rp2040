@@ -45,7 +45,8 @@ exactly the rate the sky turns, so the stars stay still in long exposures.
 
 ## Status
 - [x] Toolchain set up, blink running on the Feather
-- [ ] Driver + motor bench test
+- [x] Driver + motor bench test
+- [ ] Sidereal-rate test
 - [ ] Mechanical build
 - [ ] First tracked photos
 
