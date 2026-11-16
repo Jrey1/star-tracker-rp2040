@@ -7,6 +7,9 @@
 #define DIR_PIN 25
 #define EN_PIN 18 // SCK
 
+// 86164.09s (sidereal day) / 318,554 steps per rev (200 × 16 × 99.548)
+#define STEP_INTERVAL_US 270484.46
+
 int main()
 {
     stdio_init_all();
@@ -29,17 +32,25 @@ int main()
     gpio_put(EN_PIN, 0); // EN low = driver on
     gpio_put(DIR_PIN, 0); // low = counter clockwise
 
-    // blink LED
+    // set up clock. using run time to avoid rounding errors and propagation delays from adding up over time
+    absolute_time_t start = get_absolute_time(); // save start time
+    uint64_t n = 0; // step counter
+
+    // turns at sidereal-rate, about 3.7 steps/s
     while (true) {
-        
-        gpio_put(LED_PIN, 1); // pin high -> on
+        uint64_t target_us = (uint64_t)(n * STEP_INTERVAL_US); // get target time, next step time = (next step * interval length)
+        sleep_until(delayed_by_us(start, target_us)); // wait until target time
+
+        // step
+        gpio_put(LED_PIN, n % 2); // toggle LED each step
         gpio_put(STEP_PIN, 1); // pulse motor (move)
 
-        sleep_us(500); // wait 500 micro seconds
+        sleep_us(10); // wait 10 micro seconds, just need quick pulse
 
-        gpio_put(LED_PIN, 0); // pin low -> off
         gpio_put(STEP_PIN, 0); // end of pulse
 
-        sleep_us(500); // wait
-    } // turns at about 1/4 rotation per 75s
+        n++; // inc step counter
+
+    }
 }
+

@@ -22,6 +22,11 @@
 - Motor spinning from firmware at 1000 steps/s.
     - Bug: used `sleep_ms` instead of `sleep_us`, so it stepped 1000× too slow.
 - Verified 1/16 microstepping: the output shaft turned a quarter turn in about 75 s, which matches 200 × 16 × 99.548 = 318,554 steps per revolution.
-- Next: check motor temperature over a long run, measure the actual gear ratio, then write the sidereal-rate firmware.
+- Motor stayed cool to the touch after a long run at ~0.7 A.
+- Sidereal-rate firmware working:
+    - Step interval = 86,164.09 s ÷ 318,554 steps = 270,484.46 µs (~3.7 steps/s).
+    - Each step is scheduled against the start time (step n at n × 270,484.46 µs) instead of sleeping a fixed gap, so rounding and loop delays don't add up over time.
+    - STEP pulse shortened to 10 µs; LED toggles each step as a rate check (counted ~37–40 blinks in 20 s, expected 37).
+- Next: mechanical build.
 
 <img src="images/2026-11-16-bench-wiring.jpg" width="400">
