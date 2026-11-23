@@ -41,4 +41,11 @@
     - Bug: called `gpio_put` on MS1/MS2 before `gpio_init`/`gpio_set_dir`, so they never went high. Fixed the order to init → put → set_dir.
 
     <img src="images/2026-11-16-tripler.jpg" width="400">
+
+## 2026-11-21
+- Chose a wood frame over a 3D-printed one for now, since it's stiffer, cheaper and quicker to build.
+- Picked poplar over plywood: it's smooth, holds screws well and comes in widths that fit the base and spine.
+- Bought the build materials: poplar boards, screws, tacks and drill bits.
+- Planned the rough build: how the parts get anchored to the frame.
+- Next: blueprint, with measurements, cuts, part placement and USB access.
     
