@@ -66,7 +66,7 @@
     - Open front, with the rear wall fitted between the two side walls so every piece fits the 3.5"-wide board.
     - Two bearing shelves spread apart (wider spacing means less wobble), with the motor bolted under the lower shelf.
     - Separate side bay for the electronics, with a USB port opening and a hole for the motor wires.
-    - - 7.5" tall walls; about 7" of interior height below the top shelf for the drive stack.
+    - 7.5" tall walls; about 7" of interior height below the top shelf for the drive stack.
 - Planned the cut list from the 1/2" × 3 1/2" × 4' poplar board: base, two side walls, divider, rear wall, two shelves and an electronics bay cover.
 - Prepped the board for cutting.
 - Next: cut the pieces and begin assembling and drilling holes.
