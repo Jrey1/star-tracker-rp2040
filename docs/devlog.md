@@ -49,3 +49,28 @@
 - Planned the rough build: how the parts get anchored to the frame.
 - Next: blueprint, with measurements, cuts, part placement and USB access.
     
+## 2026-12-05
+- Short brainstorm on the frame layout.
+- Measured the parts that set the frame size:
+    - Motor: 1 5/8" wide (planning around 1 3/4" for clearance).
+    - Electronics (Tripler + Feather + driver): about 2 3/4" × 2" × 1".
+- Stopped there: the shelf heights depend on the full rod stack, so it has to be assembled first.
+- Next: dry-fit the rod assembly and measure its height.
+
+<img src="images/2026-12-05-brainstorm.jpg" width="400">
+
+## 2026-12-08
+- Dry-fit the drive stack: motor → flex coupler → 8 mm rod through both KFL08 bearings → rigid coupler → M8 stud → ball head.
+- Decided on the frame design:
+    - Walls with shelves held between them.
+    - Open front, with the rear wall fitted between the two side walls so every piece fits the 3.5"-wide board.
+    - Two bearing shelves spread apart (wider spacing means less wobble), with the motor bolted under the lower shelf.
+    - Separate side bay for the electronics, with a USB port opening and a hole for the motor wires.
+    - - 7.5" tall walls; about 7" of interior height below the top shelf for the drive stack.
+- Planned the cut list from the 1/2" × 3 1/2" × 4' poplar board: base, two side walls, divider, rear wall, two shelves and an electronics bay cover.
+- Prepped the board for cutting.
+- Next: cut the pieces and begin assembling and drilling holes.
+
+<img src="images/2026-12-08-drive-stack.jpg" width="400">
+<img src="images/2026-12-08-frame-sketch.jpg" width="400">
+<img src="images/2026-12-08-wood-prepped.jpg" width="400">
