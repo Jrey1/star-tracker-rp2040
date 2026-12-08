@@ -71,6 +71,6 @@
 - Prepped the board for cutting.
 - Next: cut the pieces and begin assembling and drilling holes.
 
-<img src="images/2026-12-08-drive-stack.jpg" width="400">
+<img src="images/2026-12-08-drive-stack.jpg" width="650">
 <img src="images/2026-12-08-frame-sketch.jpg" width="400">
 <img src="images/2026-12-08-wood-prepped.jpg" width="400">
