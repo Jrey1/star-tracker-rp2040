@@ -99,7 +99,7 @@
 
 <img src="images/2026-12-12-build-v1.jpg" width="250">
 
-- Firmware: added a `FAST_TEST` switch for a fast test spin vs. sidereal rate, and updated the sidereal interval to 270,485.38 µs (318,553.6 steps per rev, unrounded).
+- Firmware: added a `FAST_TEST` switch for a fast test spin vs. sidereal rate, and updated the sidereal interval to 270,485.38 µs (318,553.6 steps per rev, unrounded). Old file preserved in docs.
 - Spin test:
     - 94 µs per step (~30 s per turn) stalled; the motor buzzed without turning because the code jumps straight to full speed with no ramp.
     - Slower setting presumably spins smoothly, will test for sure with camera.
