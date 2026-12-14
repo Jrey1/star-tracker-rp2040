@@ -6,10 +6,20 @@ the pico-sdk.
 
 ## Why
 Star trackers are a massive aid to astrophotography. Without tracking, the
-Earth's rotation smears stars into trails. With an 85 mm lens on an APS-C
+Earth's rotation smears stars into trails. With an 85mm lens on an APS-C
 camera, exposures are limited to just a few seconds before stars visibly
 trail. A tracker rotates the camera in step with the sky, so exposures of 30
 to 120 seconds come out sharp, collecting 10 to 50x more light per frame.
+
+Since starting the project I also picked up a 55-250mm lens. Tracking matters
+even more at long focal lengths. At 250mm, untracked exposures are limited to
+about a second. The trade-off is that every error is magnified, so polar
+alignment and tracking accuracy have to be much tighter, which makes 250mm a
+good stress test for the tracker.
+
+The camera is a Canon 7D, whose APS-C sensor has a 1.6x crop factor. That
+gives 85mm the field of view of about 136mm on full frame, and 250mm the
+field of view of about 400mm.
 
 ## What it does
 A compact, battery-powered tracker that mounts on a standard camera tripod and
