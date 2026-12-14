@@ -40,7 +40,7 @@
     - Tested the new pin map on the breadboard first, then moved to the Tripler. Checked continuity across slots and measured 3.3 V at the driver's VDD before running.
     - Bug: called `gpio_put` on MS1/MS2 before `gpio_init`/`gpio_set_dir`, so they never went high. Fixed the order to init → put → set_dir.
 
-    <img src="images/2026-11-16-tripler.jpg" width="400">
+<img src="images/2026-11-16-tripler.jpg" width="400">
 
 ## 2026-11-21
 - Chose a wood frame over a 3D-printed one for now, since it's stiffer, cheaper and quicker to build.
@@ -74,3 +74,41 @@
 <img src="images/2026-12-08-drive-stack.jpg" width="650">
 <img src="images/2026-12-08-frame-sketch.jpg" width="400">
 <img src="images/2026-12-08-wood-prepped.jpg" width="400">
+
+## 2026-12-12
+- Cut the frame pieces with a back saw. With no workbench, I used a log as a sawing and drilling block.
+
+<img src="images/2026-12-12-workbench.jpg" width="250">
+
+- Hand-cut pieces came out uneven, so edges and joints need sanding and shimming to sit flush. There are gaps in the build. Turns out woodworking is much harder than expected.
+
+<img src="images/2026-12-12-inconsistent.jpg" width="250">
+
+- Wood kept splitting when drilling:
+    - The spade bit's screw tip wedged the thin 1/2" poplar apart along the grain.
+    - Normal drill bit also split wood.
+    - Fix: drill holes before cutting pieces out of the board, drill a pilot hole first, and drill from both sides.
+
+<img src="images/2026-12-12-split-wood.jpg" width="250">
+
+- Motor mount:
+    - Left the motor's through-bolts alone (they hold the motor together).
+    - Had to redesign motor mount method.
+    - Motor stands on the base and is held down by a collar: a shelf with a 1 1/2" hole that slides over the 1 3/8" gearbox and presses on the wider square plate.
+- Assembled v1 of the frame with the full drive stack.
+
+<img src="images/2026-12-12-build-v1.jpg" width="250">
+
+- Firmware: added a `FAST_TEST` switch for a fast test spin vs. sidereal rate, and updated the sidereal interval to 270,485.38 µs (318,553.6 steps per rev, unrounded).
+- Spin test:
+    - 94 µs per step (~30 s per turn) stalled; the motor buzzed without turning because the code jumps straight to full speed with no ramp.
+    - Slower setting presumably spins smoothly, will test for sure with camera.
+- Next: camera mechanical test (mount the camera and run it with the camera on).
+
+## 2026-12-14
+- Camera mechanical test: mounted the camera on the tracker.
+- Failure: the camera's weight turns the rod down toward gravity while the motor shaft stays still, so a coupler (or multiple) is slipping.
+    - Cause: the couplers' cheap set screws strip at the hex socket before they can be tightened hard enough to grip the round rod.
+    - The camera can't simply be balanced over the rod: the rod points at Polaris and the camera points at the target, so some off-center load is unavoidable.
+- Plan (suggested by Claude): file flats on the rod under every set screw so the screws push on a flat face instead of a curve, and possibly replace the stripped screws with 12.9 alloy steel set screws.
+- Next: file the flats, reassemble and retest with the camera
