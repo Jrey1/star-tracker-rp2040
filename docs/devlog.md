@@ -111,4 +111,4 @@
     - Cause: the couplers' cheap set screws strip at the hex socket before they can be tightened hard enough to grip the round rod.
     - The camera can't simply be balanced over the rod: the rod points at Polaris and the camera points at the target, so some off-center load is unavoidable.
 - Plan (suggested by Claude): file flats on the rod under every set screw so the screws push on a flat face instead of a curve, and possibly replace the stripped screws with 12.9 alloy steel set screws.
-- Next: file the flats, reassemble and retest with the camera
+- Next: file the flats, reassemble and retest with the camera.
