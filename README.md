@@ -82,6 +82,7 @@ Motor: green 1B, black 1A, red 2A, blue 2B. Power: USB-C PD board at 12 V → dr
 ## Docs
 - [References](docs/references.md)
 - [Dev log](docs/devlog.md)
+- [Design math](docs/design-math.md)
 
 ## Acknowledgments
 Design planning and debugging assisted by Claude (Anthropic).
