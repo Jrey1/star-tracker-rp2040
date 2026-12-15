@@ -9,8 +9,14 @@
 #define MS2_PIN 29 // A3
 #define EN_PIN 19 // MO
 
-// 86164.09s (sidereal day) / 318,554 steps per rev (200 × 16 × 99.548)
-#define STEP_INTERVAL_US 270484.46
+#define FAST_TEST 0   // 1 = fast test spin, 0 = sidereal
+
+#if FAST_TEST
+#define STEP_INTERVAL_US 250.0       // ~1 turn per 2.7 min, for testing
+#else
+// 86164.09 s (sidereal day) / 318,553.6 steps per rev (200 × 16 × 99.548)
+#define STEP_INTERVAL_US 270485.38
+#endif
 
 int main()
 {
@@ -63,4 +69,3 @@ int main()
 
     }
 }
-

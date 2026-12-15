@@ -44,6 +44,16 @@ exactly the rate the sky turns, so the stars stay still in long exposures.
 - Accelerometer-based polar alignment indicator (Prop-Maker FeatherWing):
   an LED shows when the tracker is tilted to the correct angle
 
+## Specs
+| | |
+|---|---|
+| Tracker weight | 1,434 g (incl. power bank and cables) |
+| Camera (Canon 7D body) | 893 g |
+| Heaviest lens (EF-S 15-85) | ~575 g |
+| Total load | ~2.95 kg (6.5 lb) |
+| Recommended tripod rating | 6–9 kg (13–20 lb) or higher, no counterweight (2–3× load to cover the tilt toward Polaris) || Tracking rate | sidereal, 270,485.38 µs per microstep |
+| Step size | 0.00113° (4.07 arcsec) per microstep |
+
 ## Hardware
 - Adafruit Feather RP2040 (on a FeatherWing Tripler)
 - Adafruit TMC2209 stepper driver breakout (#6121)

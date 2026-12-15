@@ -107,8 +107,20 @@
 
 ## 2026-12-14
 - Camera mechanical test: mounted the camera on the tracker.
+
+<img src="images/2026-12-14-build-v1-with-camera.jpg" width="250">
+
 - Failure: the camera's weight turns the rod down toward gravity while the motor shaft stays still, so a coupler (or multiple) is slipping.
     - Cause: the couplers' cheap set screws strip at the hex socket before they can be tightened hard enough to grip the round rod.
     - The camera can't simply be balanced over the rod: the rod points at Polaris and the camera points at the target, so some off-center load is unavoidable.
 - Plan (suggested by Claude): file flats on the rod under every set screw so the screws push on a flat face instead of a curve, and possibly replace the stripped screws with 12.9 alloy steel set screws.
-- Next: file the flats, reassemble and retest with the camera.
+- Fix: disassembled the drive stack, filed a flat on the rod at the screw where it was slipping, then reassembled with the screws seated on the flat. Appears only one spot was slipping.
+    - Note: the flex coupler twists slightly under load (torsional wind-up). With the camera's steady pull it winds up once at setup and then holds, so it should be fine. The night sky test will confirm.
+- Specs: the completed build weighs 1,434 g (1.43 kg / 3.2 lb), including the power bank and cables, without the camera.
+
+<img src="images/2026-12-14-filed.jpg" width="250">
+
+- Result: the rod no longer slips under the camera's weight.
+- Specs: completed build weighs 1,434 g (incl. power bank and cables); with the 7D body (893 g) and heaviest lens (~575 g), the total load is ~2.95 kg (6.5 lb).
+- Tripod: the current tripod may be too light to hold this steady, especially tilted toward Polaris. A SmallRig CT-10 (rated 15 kg / 33 lb) is on the way for Christmas.
+- Next: night sky test at sidereal rate (`FAST_TEST` = 0).
