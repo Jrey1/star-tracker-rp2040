@@ -11,38 +11,27 @@ camera, exposures are limited to just a few seconds before stars visibly
 trail. A tracker rotates the camera in step with the sky, so exposures of 30
 to 120 seconds come out sharp, collecting 10 to 50x more light per frame.
 
+The camera is a Canon 7D, whose APS-C sensor has a 1.6x crop factor. That
+gives 85mm the field of view of about 136mm on full frame, and 250mm the
+field of view of about 400mm.
+
 Since starting the project I also picked up a 55-250mm lens. Tracking matters
 even more at long focal lengths. At 250mm, untracked exposures are limited to
 about a second. The trade-off is that every error is magnified, so polar
 alignment and tracking accuracy have to be much tighter, which makes 250mm a
 good stress test for the tracker.
 
-The camera is a Canon 7D, whose APS-C sensor has a 1.6x crop factor. That
-gives 85mm the field of view of about 136mm on full frame, and 250mm the
-field of view of about 400mm.
-
 ## What it does
 A compact, battery-powered tracker that mounts on a standard camera tripod and
 carries a DSLR. Once aimed at the celestial pole, it rotates the camera at
-exactly the rate the sky turns, so the stars stay still in long exposures.
-
-**Target specs**
-- Payload: DSLR + lens + ball head (~2 kg)
-- Round stars in 60 s+ exposures at 85 mm
-- Hours of continuous tracking on a USB-C power bank
-- Mounts on any tripod via a standard 1/4"-20 thread
-- Built-in polar alignment indicator (tilt sensing)
+exactly the rate the sky turns, so stars stay still in long exposures.
 
 ## Goals
-- Rotate the camera at the sidereal rate (one turn per 23 h 56 m), using a
-  fractional accumulator so the average rate is exact
-- Configure the TMC2209 driver over UART (microstepping, motor current)
-- Round stars in 60 s exposures at 85 mm
-- Measure tracking accuracy with a bench test and real sky images
-
-## Additional features
-- Accelerometer-based polar alignment indicator (Prop-Maker FeatherWing):
-  an LED shows when the tracker is tilted to the correct angle
+- [x] Rotate the camera at the sidereal rate (one turn per 23 h 56 m), with each step scheduled against absolute time so timing errors never accumulate
+- [x] Carry a DSLR + lens on a standard 1/4"-20 tripod mount
+- [ ] Round stars in 60 s+ exposures at 85 mm
+- [ ] Hours of continuous tracking on a USB-C power bank
+- [ ] Measure tracking accuracy with a bench test and real sky images
 
 ## Specs
 | | |
@@ -51,7 +40,8 @@ exactly the rate the sky turns, so the stars stay still in long exposures.
 | Camera (Canon 7D body) | 893 g |
 | Heaviest lens (EF-S 15-85) | ~575 g |
 | Total load | ~2.95 kg (6.5 lb) |
-| Recommended tripod rating | 6–9 kg (13–20 lb) or higher, no counterweight (2–3× load to cover the tilt toward Polaris) || Tracking rate | sidereal, 270,485.38 µs per microstep |
+| Recommended tripod rating | 6–9 kg (13–20 lb) or higher, no counterweight (2–3× load to cover the tilt toward Polaris) |
+| Tracking rate | sidereal, 270,485.38 µs per microstep |
 | Step size | 0.00113° (4.07 arcsec) per microstep |
 
 ## Hardware
@@ -59,9 +49,10 @@ exactly the rate the sky turns, so the stars stay still in long exposures.
 - Adafruit TMC2209 stepper driver breakout (#6121)
 - Adafruit USB-C Power Delivery Switchable breakout (#5991), set to 12 V from a
   USB-C PD power bank
-- StepperOnline 17HS19-1684S-PG100 (NEMA 17, 99.05:1 planetary gearbox)
-- 8 mm shaft on two KFL08 bearings, flexible coupling to the gearbox
-- Adafruit Prop-Maker FeatherWing (planned, for tilt sensing)
+- StepperOnline 17HS19-1684S-PG100 (NEMA 17, 99.548:1 planetary gearbox)
+- 8 mm shaft on two KFL08 flange bearings, flexible coupler to the gearbox
+- INNOREL C19 ball head for the camera
+- Hand-built poplar frame
 
 ## Wiring
 The TMC2209 plugs directly into a FeatherWing Tripler slot; no jumper wires.
@@ -85,7 +76,7 @@ Motor: green 1B, black 1A, red 2A, blue 2B. Power: USB-C PD board at 12 V → dr
 - [x] Toolchain set up, blink running on the Feather
 - [x] Driver + motor bench test
 - [x] Sidereal-rate test
-- [ ] Mechanical build
+- [x] Mechanical build
 - [ ] First tracked photos
 
 ## Docs
